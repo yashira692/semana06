@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicaciones · Social Connect</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --slate:    #475569;
+      --slate-d:  #334155;
+      --slate-dd: #1e293b;
+      --slate-l:  #64748b;
+      --accent:   #94a3b8;
+      --bg:       #f1f5f9;
+      --surface:  #ffffff;
+      --text-h:   #1e293b;
+      --text-b:   #334155;
+      --text-m:   #64748b;
+      --chip-bg:  #e2e8f0;
+      --chip-fg:  #475569;
+      --border:   #e2e8f0;
+      --radius:   20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-b);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: linear-gradient(90deg, var(--slate-dd) 0%, var(--slate-d) 100%);
+      box-shadow: 0 2px 12px rgba(15,23,42,.30);
+      padding: 0 8px;
+    }
+    nav .brand-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.15rem;
+      color: #fff !important;
+    }
+    nav ul.right li a {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600; font-size: .9rem;
+      color: rgba(255,255,255,.9) !important;
+    }
+    nav ul.right li a .material-icons { font-size: 20px; }
+
+    /* ── HEADER SECTION ── */
+    .page-header {
+      background: linear-gradient(135deg, var(--slate-d) 0%, var(--slate-dd) 100%);
+      padding: 52px 0 72px;
+      position: relative; overflow: hidden;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 48px;
+      background: var(--bg);
+      border-radius: 40px 40px 0 0;
+    }
+    .page-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700;
+      color: #fff; letter-spacing: -.3px;
+    }
+    .page-header p {
+      color: rgba(255,255,255,.65);
+      font-size: 1rem; margin-top: 6px;
+    }
+
+    /* ── ACTIONS BAR ── */
+    .actions-bar {
+      margin-top: -20px;
+      margin-bottom: 32px;
+      display: flex; align-items: center;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    .btn-new {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--slate);
+      color: #f8fafc;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: .95rem;
+      border-radius: 12px;
+      padding: 14px 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(71,85,105,.35);
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .btn-new:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(71,85,105,.45);
+      background: var(--slate-d); color: #f8fafc;
+    }
+    .btn-new .material-icons { font-size: 20px; }
+
+    .count-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: .85rem; font-weight: 600;
+      color: var(--text-m);
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .count-badge .material-icons { font-size: 18px; color: var(--slate); }
+
+    /* ── CARDS GRID ── */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      padding-bottom: 80px;
+    }
+
+    /* ── POST CARD ── */
+    .post-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.07), 0 8px 28px rgba(0,0,0,.06);
+      transition: transform .22s ease, box-shadow .22s ease;
+      display: flex; flex-direction: column;
+      animation: cardIn .5s cubic-bezier(.22,1,.36,1) both;
+    }
+    .post-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.10), 0 18px 48px rgba(26,35,126,.12);
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* stagger */
+    .post-card:nth-child(1)  { animation-delay: .05s; }
+    .post-card:nth-child(2)  { animation-delay: .10s; }
+    .post-card:nth-child(3)  { animation-delay: .15s; }
+    .post-card:nth-child(4)  { animation-delay: .20s; }
+    .post-card:nth-child(5)  { animation-delay: .25s; }
+    .post-card:nth-child(6)  { animation-delay: .30s; }
+
+    .card-img-wrap { position: relative; height: 210px; overflow: hidden; }
+    .card-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .post-card:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* Category label overlay */
+    .card-label {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(30,41,59,.82);
+      backdrop-filter: blur(6px);
+      color: #e2e8f0;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .8px; text-transform: uppercase;
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    .card-body {
+      padding: 22px 22px 16px;
+      flex: 1; display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .card-title-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text-h); line-height: 1.35;
+    }
+
+    .card-content-text {
+      font-size: .88rem; line-height: 1.65;
+      color: var(--text-b);
+      display: -webkit-box;
+      -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .hashtags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hashtag {
+      background: var(--chip-bg); color: var(--chip-fg);
+      font-size: .75rem; font-weight: 600;
+      border-radius: 6px; padding: 3px 10px;
+    }
+
+    /* Author row */
+    .card-footer {
+      display: flex; align-items: center;
+      padding: 14px 22px;
+      border-top: 1px solid #f0f2fa;
+      gap: 10px;
+    }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--slate-l), var(--slate-d));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .avatar .material-icons { font-size: 20px; color: #fff; }
+    .author-name {
+      flex: 1;
+      font-size: .82rem; font-weight: 600;
+      color: var(--text-b);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .author-name span { font-weight: 400; color: var(--text-m); }
+
+    /* Action buttons */
+    .card-actions { display: flex; gap: 8px; }
+    .btn-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: none; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      text-decoration: none;
+    }
+    .btn-icon:hover { transform: scale(1.12); }
+    .btn-icon.edit   { background: #e2e8f0; color: var(--slate-d); }
+    .btn-icon.delete { background: #fee2e2; color: #b91c1c; }
+    .btn-icon .material-icons { font-size: 18px; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 80px 40px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      gap: 16px;
+    }
+    .empty-icon-wrap {
+      width: 96px; height: 96px; border-radius: 24px;
+      background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .empty-icon-wrap .material-icons { font-size: 52px; color: #94a3b8; }
+    .empty-state h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--text-h);
+    }
+    .empty-state p { color: var(--text-m); font-size: .95rem; }
+
+    /* ── FAB ── */
+    .fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 100;
+      width: 60px; height: 60px; border-radius: 18px;
+      background: linear-gradient(135deg, var(--slate-l), var(--slate-dd));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(30,41,59,.40);
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .fab:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 10px 28px rgba(30,41,59,.50);
+    }
+    .fab .material-icons { font-size: 28px; color: #fff; }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-wrapper container">
+      <a href="/" class="brand-logo">
+        <i class="material-icons">public</i>
+        Social Connect
+      </a>
+      <ul class="right">
+        <li>
+          <a href="/posts/new" class="waves-effect waves-light">
+            <i class="material-icons">add_circle_outline</i>
+            Nuevo post
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="container center-align">
+      <h2>Publicaciones recientes</h2>
+      <p>Explora los posts compartidos por la comunidad</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ACTIONS BAR -->
+    <div class="actions-bar">
+      <a href="/posts/new" class="btn-new waves-effect">
+        <i class="material-icons">edit</i>
+        Crear publicación
+      </a>
+      <div class="count-badge">
+        <i class="material-icons">article</i>
+        <%= posts.length %> publicacion<%= posts.length !== 1 ? 'es' : '' %>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="posts-grid">
+
+      <% if (posts.length === 0) { %>
+        <div class="empty-state">
+          <div class="empty-icon-wrap">
+            <i class="material-icons">inbox</i>
+          </div>
+          <h5>Sin publicaciones aún</h5>
+          <p>Sé el primero en compartir algo con la comunidad.</p>
+          <a href="/posts/new" class="btn-new waves-effect" style="margin-top:8px;">
+            <i class="material-icons">add</i>
+            Crear el primero
+          </a>
+        </div>
+      <% } %>
+
+      <% posts.forEach(post => { %>
+        <div class="post-card">
+
+          <!-- IMAGE -->
+          <div class="card-img-wrap">
+            <img
+              src="<%= post.imageUrl || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop' %>"
+              alt="<%= post.title %>"
+              loading="lazy"
+            >
+            <span class="card-label">Post</span>
+          </div>
+
+          <!-- BODY -->
+          <div class="card-body">
+            <div class="card-title-text"><%= post.title %></div>
+            <p class="card-content-text"><%= post.content %></p>
+
+            <% if (post.hashtags && post.hashtags.length > 0) { %>
+              <div class="hashtags">
+                <% post.hashtags.forEach(tag => { %>
+                  <span class="hashtag">#<%= tag %></span>
+                <% }) %>
+              </div>
+            <% } %>
+          </div>
+
+          <!-- FOOTER -->
+          <div class="card-footer">
+            <div class="avatar">
+              <i class="material-icons">person</i>
+            </div>
+            <div class="author-name">
+              <%= post.user ? post.user.name : 'Sin autor' %>
+              <br>
+              <span>Autor</span>
+            </div>
+            <div class="card-actions">
+              <a href="/posts/<%= post._id %>/edit" class="btn-icon edit waves-effect" title="Editar">
+                <i class="material-icons">edit</i>
+              </a>
+              <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline;">
+                <button class="btn-icon delete waves-effect" type="submit" title="Eliminar">
+                  <i class="material-icons">delete_outline</i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <a href="/posts/new" class="fab waves-effect" title="Nuevo post">
+    <i class="material-icons">add</i>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

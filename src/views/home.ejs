@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Connect</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --slate:     #475569;
+      --slate-d:   #334155;
+      --slate-dd:  #1e293b;
+      --slate-l:   #64748b;
+      --accent:    #94a3b8;
+      --accent-l:  #cbd5e1;
+      --cyan:      #38bdf8;
+      --surface:   rgba(255,255,255,0.08);
+      --surface-b: rgba(255,255,255,0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0f172a;
+      min-height: 100vh;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* ── Animated mesh background ── */
+    .bg-mesh {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%,  #47556966 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 70%,  #33415544 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 10%,  #38bdf822 0%, transparent 50%),
+        linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      animation: meshShift 14s ease-in-out infinite alternate;
+    }
+    @keyframes meshShift {
+      from { filter: brightness(1); }
+      to   { filter: brightness(1.08); }
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(90px); opacity: 0.28; z-index: 0;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 500px; height: 500px; background: #475569; top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 360px; height: 360px; background: #334155; bottom: -80px; right: -80px; animation-delay: -4s; }
+    .orb-3 { width: 220px; height: 220px; background: #38bdf8; top: 40%; left: 60%; animation-delay: -2s; opacity: .15; }
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    /* ── Center layout ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+
+    /* ── Glass card — real Material elevation ── */
+    .glass-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 28px;
+      padding: 64px 52px 56px;
+      max-width: 520px; width: 100%;
+      box-shadow:
+        0 4px 6px rgba(0,0,0,.07),
+        0 12px 40px rgba(0,0,0,.30),
+        0 32px 64px rgba(0,0,0,.20);
+      text-align: center;
+      animation: cardIn .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(.96); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+
+    /* Icon badge */
+    .icon-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 88px; height: 88px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #64748b 0%, #334155 100%);
+      box-shadow: 0 8px 24px rgba(71,85,105,.50);
+      margin-bottom: 32px;
+      animation: badgePop .5s .3s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes badgePop {
+      from { transform: scale(0) rotate(-20deg); }
+      to   { transform: scale(1) rotate(0deg); }
+    }
+    .icon-badge .material-icons { font-size: 44px; color: #e2e8f0; }
+
+    .glass-card h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem; font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .glass-card h1 span { color: #94a3b8; }
+
+    .glass-card p {
+      font-size: 1.05rem; line-height: 1.7;
+      color: rgba(255,255,255,.62);
+      margin-bottom: 40px;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex; gap: 16px; justify-content: center;
+      margin-bottom: 40px;
+    }
+    .stat-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: .85rem; font-weight: 600;
+      color: rgba(255,255,255,.75);
+    }
+    .stat-chip .material-icons { font-size: 18px; color: #94a3b8; }
+
+    /* CTA button — Material elevated ── */
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #475569;
+      color: #f1f5f9;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: .3px;
+      border: none; border-radius: 14px;
+      padding: 18px 36px;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 15px rgba(71,85,105,.50), 0 1px 3px rgba(0,0,0,.25);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn-cta::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background .2s;
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(71,85,105,.60), 0 2px 6px rgba(0,0,0,.30);
+      background: #334155;
+    }
+    .btn-cta:active { transform: translateY(0); }
+    .btn-cta .material-icons { font-size: 22px; }
+
+    /* Divider hint */
+    .hint {
+      margin-top: 24px;
+      font-size: .8rem; color: rgba(255,255,255,.4);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-mesh"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero">
+    <div class="glass-card">
+
+      <div class="icon-badge">
+        <i class="material-icons">rocket_launch</i>
+      </div>
+
+      <h1>Social <span>Connect</span></h1>
+
+      <p>
+        Comparte ideas, publica momentos y descubre
+        contenido creado por tu comunidad.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-chip">
+          <i class="material-icons">group</i>
+          Comunidad activa
+        </div>
+        <div class="stat-chip">
+          <i class="material-icons">trending_up</i>
+          En crecimiento
+        </div>
+      </div>
+
+      <a href="/posts" class="btn-cta waves-effect">
+        <i class="material-icons">forum</i>
+        Explorar publicaciones
+      </a>
+
+      <p class="hint">No se requiere registro · Acceso libre</p>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
